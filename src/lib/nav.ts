@@ -105,6 +105,7 @@ export const nav: NavGroup[] = [
     icon: "plug",
     items: [
       { title: "Read prices on-chain", slug: "/integration/reading-prices" },
+      { title: "Migrate from Chainlink", slug: "/integration/migrate-from-chainlink" },
       { title: "Read prices off-chain", slug: "/integration/reading-offchain" },
       { title: "Push price updates", slug: "/integration/sending-updates" },
       { title: "Oracle SDK", slug: "/integration/sdk" },

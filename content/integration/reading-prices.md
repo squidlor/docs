@@ -190,6 +190,8 @@ ISquidlorAggregator feed = ISquidlorAggregator(SQUIDLOR_BTC_USD);
 
 Both are 8 decimals, so no scaling changes. The upgrade is moving from `latestRoundData` to `peek`, which gets you a real timestamp and a source count.
 
+[Migrate from Chainlink](/integration/migrate-from-chainlink) lists every aggregator address per chain and the three behaviours to check before you switch.
+
 ## Committing rounds
 
 If your protocol needs a stable round ID to settle against, so you can prove *which* price you acted on, call `poke()` first:

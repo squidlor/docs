@@ -1,13 +1,21 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router";
-import { getDoc } from "@/lib/content";
+import { getDoc, type Doc } from "@/lib/content";
 import { getNavContext } from "@/lib/nav";
 import { Markdown } from "@/components/Markdown";
 import { TableOfContents } from "@/components/TableOfContents";
 import { Breadcrumbs, PrevNext } from "@/components/PageNav";
 import { NotFound } from "./NotFound";
 
-const SITE_NAME = "Squidlor Docs";
+export const SITE_NAME = "Squidlor Docs";
+
+/** Where the site is published; canonical URLs are built from it. */
+export const SITE_URL = "https://docs.squidlor.com";
+
+/** The document title, shared with the static pages (src/prerender.tsx). */
+export function pageTitle(doc: Pick<Doc, "title">): string {
+  return `${doc.title} · ${SITE_NAME}`;
+}
 
 export function DocPage() {
   const { pathname } = useLocation();
@@ -15,7 +23,12 @@ export function DocPage() {
   const { current, previous, next } = getNavContext(pathname);
 
   useEffect(() => {
-    document.title = doc ? `${doc.title} · ${SITE_NAME}` : `Not found · ${SITE_NAME}`;
+    document.title = doc ? pageTitle(doc) : `Not found · ${SITE_NAME}`;
+
+    // The static page for the first URL carries a canonical link; keep it
+    // pointing at the page actually shown after client-side navigation.
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (doc && canonical) canonical.setAttribute("href", `${SITE_URL}${doc.slug}`);
 
     const description = doc?.description;
     if (!description) return;

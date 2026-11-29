@@ -10,7 +10,7 @@ React 19 + Vite 7 + Tailwind 4, matching the `landing/` stack.
 ```bash
 npm install
 npm run dev        # → http://localhost:3100
-npm run build      # dep-check, link-check, typecheck, then build to dist/
+npm run build      # dep-check, link-check, typecheck, build to dist/, then prerender
 npm run check-deps
 npm run check-links
 npm run preview
@@ -176,6 +176,13 @@ Notable details:
 - **Heading IDs are github-slugger-compatible** ([`src/lib/slug.ts`](./src/lib/slug.ts)) so the
   on-this-page rail's links match what `rehype-slug` renders. The slugger is deliberately not
   "cleaned up"; it does not collapse runs of hyphens, because `rehype-slug` doesn't either.
+- **Every page is also static HTML.** After `vite build`, `scripts/prerender.mjs` renders each
+  nav entry with the app's own `DocPage` (`src/prerender.tsx`) and writes it to
+  `dist/<route>.html` (`/` is `dist/index.html`), with the page's title, meta description,
+  canonical URL, and a list of every page. Crawlers that don't run JavaScript read that. In a
+  browser the splash covers it and `createRoot()` replaces it, so nothing visible changes.
+  `scripts/check-prerender.mjs` fails the build if the page count differs from the nav entry
+  count or a page's rendered body has under 500 characters of text.
 - **Search ships with the app.** The corpus is a few hundred KB, so queries run synchronously
   with no index server and work offline. Results deep-link to the matching heading.
 - **Theme is applied before first paint** by an inline script in `index.html`, so there is no

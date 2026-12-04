@@ -5,6 +5,14 @@ description: What shipped on the builder platform, newest first.
 
 Changes to the API, SDK, MCP server and builder platform. Contract deployments are on [deployed addresses](/networks/addresses).
 
+## Hemi relay cadence, 4 December 2026
+
+**Feeds on [Hemi](/networks/hemi) now push on a 2% move**, the same as Arbitrum One and Base. The
+heartbeat is 55 minutes for BTC, ETH, HEMI, hemiBTC, VUSD and sVUSD, and 24 hours for the equities in
+the US regular session. It was a 0.1% move or 15 minutes. The Squidlor leg's staleness window on the
+crypto aggregators went from 2,700 to 3,600 seconds first, so every pair stays readable. If your
+contract bounds `updatedAt` below 60 minutes on Hemi, widen it.
+
 ## Slower relays and weekly markets, 13 November 2026
 
 **Feeds on Arc, Arbitrum One, Base and Robinhood Chain now push on a 2% move.** The heartbeat is

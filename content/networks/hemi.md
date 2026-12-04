@@ -56,14 +56,14 @@ VUSD and sVUSD on Hemi are LayerZero OFTs of the Ethereum tokens, so the Ethereu
 
 | Feeds | Deviation | Heartbeat |
 | --- | --- | --- |
-| BTC, ETH, HEMI, hemiBTC, VUSD, sVUSD | 0.1% | 15 minutes |
-| NVDA, TSLA, AAPL, GOOGL | 0.1% | 15 minutes, in the US regular session |
+| BTC, ETH, HEMI, hemiBTC, VUSD, sVUSD | 2% | 55 minutes |
+| NVDA, TSLA, AAPL, GOOGL | 2% | 24 hours, US regular session only |
 
 **Staleness windows.**
 
 | Leg | Window |
 | --- | --- |
-| Squidlor, crypto pairs | 2,700 seconds, three heartbeats |
+| Squidlor, crypto pairs | 3,600 seconds |
 | Squidlor, stock pairs | 96 hours, so the last close stays readable over weekends |
 | RedStone (BTC, ETH, HEMI) | 7 hours. RedStone updates on Hemi at 0.5% or 6 hours. |
 

@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "npm run check-deps && npm run check-links && tsc -b && vite build && npm run prerender",
-    "prerender": "node scripts/prerender.mjs && node scripts/check-prerender.mjs",
+    "prerender": "node scripts/prerender.mjs && node scripts/check-prerender.mjs && node scripts/sitemap.mjs",
     "check-links": "node scripts/check-links.mjs",
     "preview": "vite preview",
     "check-deps": "node scripts/check-deps.mjs"

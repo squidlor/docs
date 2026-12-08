@@ -128,6 +128,7 @@ export const nav: NavGroup[] = [
       { title: "Arbitrum One", slug: "/networks/arbitrum" },
       { title: "Arc", slug: "/networks/arc" },
       { title: "Base", slug: "/networks/base" },
+      { title: "Electroneum", slug: "/networks/electroneum" },
       { title: "Hemi", slug: "/networks/hemi" },
       { title: "Robinhood Chain", slug: "/networks/robinhood" },
       { title: "Torus", slug: "/networks/torus" },

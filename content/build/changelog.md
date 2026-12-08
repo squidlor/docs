@@ -5,6 +5,15 @@ description: What shipped on the builder platform, newest first.
 
 Changes to the API, SDK, MCP server and builder platform. Contract deployments are on [deployed addresses](/networks/addresses).
 
+## Electroneum, 8 December 2026
+
+**The oracle is live on [Electroneum](/networks/electroneum)** (chain 52014) with 111 pairs against
+USD: the top 100 crypto tokens by market cap, ETN, and AAPL, MSFT, NVDA, GOOGL, AMZN, META, TSM, TSLA,
+AVGO and LLY. Crypto pairs update on a 0.1% move or every 5 minutes, around the clock. Stock pairs
+update the same way in the US regular session. Every pair is a Chainlink-compatible aggregator, and
+`AggregatorRegistry` resolves each one by name. Most feeds use 8 decimals. SHIB, PEPE, APEPE, BTT and
+LUNC use 18, so read `decimals()` before you scale a price.
+
 ## Hemi relay cadence, 4 December 2026
 
 **Feeds on [Hemi](/networks/hemi) now push on a 2% move**, the same as Arbitrum One and Base. The

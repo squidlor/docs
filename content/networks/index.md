@@ -3,7 +3,7 @@ title: Supported networks
 description: Where Squidlor is deployed, how the API addresses the chain, and what it takes to add a new one.
 ---
 
-Squidlor's oracle is live on six mainnets, Arbitrum One, Arc, Base, Hemi, Robinhood Chain and Torus, and on two testnets, Arc Testnet and Torus Testnet. No contract hardcodes a chain, and every off-chain service is parameterized by chain ID and RPC URL, so each deployment below is a configuration, not a property of the code.
+Squidlor's oracle is live on seven mainnets, Arbitrum One, Arc, Base, Electroneum, Hemi, Robinhood Chain and Torus, and on two testnets, Arc Testnet and Torus Testnet. No contract hardcodes a chain, and every off-chain service is parameterized by chain ID and RPC URL, so each deployment below is a configuration, not a property of the code.
 
 ## Deployment
 
@@ -13,6 +13,7 @@ Squidlor's oracle is live on six mainnets, Arbitrum One, Arc, Base, Hemi, Robinh
 | **[Arc](/networks/arc)** | 5042 | **Live, and what everything serves.** Oracle with seven aggregators (BTC, ETH, SOL, NVDA, TSLA, AAPL, GOOGL against USD), registry, both relays and the prediction market. The adapter also carries the [KARMA/USD](/networks/arc#karmausd) partner feed. Addresses on [deployed addresses](/networks/addresses). |
 | **[Arc Testnet](/networks/arc#building-against-testnet)** | 5042002 | **Live, for integration only.** Arc's seven pairs on the same contracts. Not served by the public API; read it over RPC and resolve addresses from the registry. |
 | **[Base](/networks/base)** | 8453 | **Live.** Arc's seven pairs, each a median of Chainlink's Base feed and Squidlor's feed. |
+| **[Electroneum](/networks/electroneum)** | 52014 | **Live since December 2026.** 111 pairs against USD: the top 100 crypto tokens, ETN and ten US stocks. Crypto updates on a 0.1% move or every 5 minutes. 2-of-3 signing. |
 | **[Hemi](/networks/hemi)** | 43111 | **Live since October 2026.** Ten pairs: BTC, ETH, HEMI, hemiBTC, VUSD/USDC, sVUSD/USDC and four stocks. BTC, ETH and HEMI median RedStone's Hemi feed with Squidlor's. 2-of-3 signing. |
 | **[Robinhood Chain](/networks/robinhood)** | 4663 | **Live since July 2026.** Seven aggregators. Squidlor pushes BTC, ETH and SOL. The four stock pairs read Chainlink's official Robinhood feeds. Since October 2026 the adapter also carries the [KARMA/USD](/networks/robinhood#karmausd) and [SHERWOOD/USD](/networks/robinhood#sherwoodusd) feeds. |
 | **[Torus](/networks/torus)** | 8195 | **Live since October 2026.** BTC, ETH, gold, EUR and Brent, pushed gasless through Torus's relayer with 2-of-3 signing. Owned by a Safe, upgrades behind a 48-hour timelock. |
@@ -20,15 +21,15 @@ Squidlor's oracle is live on six mainnets, Arbitrum One, Arc, Base, Hemi, Robinh
 
 What each service covers:
 
-|  | Arbitrum One (42161) | Arc (5042) | Arc Testnet (5042002) | Base (8453) | Hemi (43111) | Robinhood Chain (4663) | Torus (8195) | Torus Testnet (8196) |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Oracle contracts and relays | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
-| Pairs | 7 | 7, plus the KARMA feed | 7 | 7 | 10 | 7, plus the KARMA and SHERWOOD feeds | 5 | 8 |
-| On-chain sources per pair | 2 (Chainlink and Squidlor) | 1 (Squidlor) | 1 (Squidlor) | 2 (Chainlink and Squidlor) | BTC, ETH, HEMI: 2 (RedStone and Squidlor). Others: Squidlor. | BTC, ETH: 2. SOL, KARMA, SHERWOOD: Squidlor. Stocks: Chainlink. | 1 (Squidlor) | 1 (Squidlor) |
-| On the live public API | No | Yes, slug `arc` | No | No | No | No | No | No |
-| In `@squidlor/oracle-sdk` | By address | Yes, `getFeed('arc', 'BTC/USD')` | By address | By address | By address | By address | By address | By address |
-| Oracle tools in chat and MCP | No | Yes | No | No | No | No | No | No |
-| Prediction market | No | Yes | Yes | No | No | No | No | No |
+|  | Arbitrum One (42161) | Arc (5042) | Arc Testnet (5042002) | Base (8453) | Electroneum (52014) | Hemi (43111) | Robinhood Chain (4663) | Torus (8195) | Torus Testnet (8196) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Oracle contracts and relays | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| Pairs | 7 | 7, plus the KARMA feed | 7 | 7 | 111 | 10 | 7, plus the KARMA and SHERWOOD feeds | 5 | 8 |
+| On-chain sources per pair | 2 (Chainlink and Squidlor) | 1 (Squidlor) | 1 (Squidlor) | 2 (Chainlink and Squidlor) | 1 (Squidlor) | BTC, ETH, HEMI: 2 (RedStone and Squidlor). Others: Squidlor. | BTC, ETH: 2. SOL, KARMA, SHERWOOD: Squidlor. Stocks: Chainlink. | 1 (Squidlor) | 1 (Squidlor) |
+| On the live public API | No | Yes, slug `arc` | No | No | No | No | No | No | No |
+| In `@squidlor/oracle-sdk` | By address | Yes, `getFeed('arc', 'BTC/USD')` | By address | By address | By address | By address | By address | By address | By address |
+| Oracle tools in chat and MCP | No | Yes | No | No | No | No | No | No | No |
+| Prediction market | No | Yes | Yes | No | No | No | No | No | No |
 
 On every chain but Arc, read the aggregators on-chain. Each chain's page lists its addresses.
 
@@ -53,7 +54,7 @@ Nothing that touches Solidity. Every chain above went live on the same core cont
 **On-chain:**
 
 1. Deploy `SquidlorAdapterV2` and initialize the signer set.
-2. Deploy one `SquidPriceFeed` proxy per asset.
+2. Deploy one price feed proxy per asset (`SquidPriceFeed`, or `SquidlorPriceFeed` where a chain has a long feed list).
 3. Deploy a `SquidlorOracleAggregator` per pair.
 4. Deploy source adapters, `SquidSource` for Squidlor's feed and `ChainlinkSource` where the chain has a Chainlink feed, and `addSource` them.
 5. Deploy and populate `AggregatorRegistry`.
@@ -74,7 +75,7 @@ Nothing that touches Solidity. Every chain above went live on the same core cont
 | A gas token the relayer can hold | Pushes are relayer-paid. On Arc that token is USDC. On Torus the chain's own relayer pays, through an ERC-2771 forwarder. |
 | An explorer | For verification and receipts. Arc's is Blockscout. |
 
-One thing is helpful but not required: an existing Chainlink deployment, which gives cross-oracle aggregation something to aggregate with. Without it, a chain runs on Squidlor's own source alone until a second provider is available. That is Arc's situation today. See [Arc](/networks/arc#what-squidlor-runs-on-arc). Arbitrum One and Base both have Chainlink feeds, so every pair there medians two sources. Robinhood Chain has Chainlink feeds for BTC, ETH and its stock tokens. On Hemi, RedStone's push feeds give BTC, ETH and HEMI their second source.
+One thing is helpful but not required: an existing Chainlink deployment, which gives cross-oracle aggregation something to aggregate with. Without it, a chain runs on Squidlor's own source alone until a second provider is available. That is Arc's situation today. See [Arc](/networks/arc#what-squidlor-runs-on-arc). Arbitrum One and Base both have Chainlink feeds, so every pair there medians two sources. Robinhood Chain has Chainlink feeds for BTC, ETH and its stock tokens. On Hemi, RedStone's push feeds give BTC, ETH and HEMI their second source. Electroneum has no other push oracle, so its pairs run on Squidlor's source.
 
 ## Cost
 
